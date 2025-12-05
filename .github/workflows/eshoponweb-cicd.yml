@@ -5,11 +5,11 @@ name: eShopOnWeb Build and Test
 
 #Environment variables https://docs.github.com/en/actions/learn-github-actions/environment-variables
 env:
-  RESOURCE-GROUP: rg-eshoponweb-NAME
-  LOCATION: westeurope
+  RESOURCE-GROUP: rg-eshoponweb-alav12
+  LOCATION: centralus
   TEMPLATE-FILE: infra/webapp.bicep
-  SUBSCRIPTION-ID: YOUR-SUBS-ID
-  WEBAPP-NAME: eshoponweb-webapp-NAME
+  SUBSCRIPTION-ID: d957536f-8236-45c0-a027-d6ca0ab0c70b
+  WEBAPP-NAME: eshoponweb-webapp-alxl712
 
 jobs:
   #Build, test and publish .net web project in repository
@@ -79,10 +79,10 @@ jobs:
       - name: deploy
         uses: azure/arm-deploy@v2
         with:
-          subscriptionId: ${{ env.SUBSCRIPTION-ID }}
-          resourceGroupName: ${{ env.RESOURCE-GROUP }}
+          subscriptionId: ${{ env.d957536f-8236-45c0-a027-d6ca0ab0c70b }}
+          resourceGroupName: ${{ env.rg-eshoponweb-alav12 }}
           template: bicep-template/webapp.bicep
-          parameters: "webAppName=${{ env.WEBAPP-NAME }} location=${{ env.LOCATION }}"
+          parameters: "webAppName=${{ env.eshoponweb-webapp-alxl712 }} location=${{ env.centralus }}"
           failOnStdErr: false
 
       # Publish website to Azure App Service (WebApp)
@@ -92,7 +92,7 @@ jobs:
         uses: Azure/webapps-deploy@v3
         with:
           type: ZIP
-          app-name: ${{ env.WEBAPP-NAME  }}
+          app-name: ${{ env.eshoponweb-webapp-alxl712  }}
           package: .net-app/app.zip
 
       # Publish website to Azure App Service using CLI (WebApp)
